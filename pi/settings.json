@@ -9,5 +9,8 @@
     "npm:@dietrichgebert/ponytail",
     "npm:pi-web-access"
   ],
-  "hideThinkingBlock": true
+  "hideThinkingBlock": false,
+  "terminal": {
+    "imageWidthCells": 140
+  }
 }
