@@ -32,6 +32,20 @@
         }
       ]
     },
+    "deepseek": {
+      "apiKey": "!cat \"$HOME/.config/pi/deepseek.key\"",
+      "modelOverrides": {
+        "deepseek-flash": {
+          "thinkingLevelMap": {
+            "minimal": null,
+            "low": "low",
+            "medium": null,
+            "high": "high",
+            "xhigh": "max"
+          }
+        }
+      }
+    },
     "ollama": {
       "baseUrl": "http://localhost:11434/v1",
       "api": "openai-completions",
