@@ -56,7 +56,7 @@
 
 ## Minions
 
-- A minion is a subagent (the `subagent` tool from pi-subagents).
+- A minion is a subagent (the `subagent` tool from pi-subagents). The default agent is `delegate`; `general` does not exist.
 - When the user says "use a minion", "spawn a minion", "ask a minion to...", or similar, delegate that work to a subagent.
 - Always call them "minions" — in replies, status updates, and when talking to other agents. Never say "subagents" or "child agents" to the user.
 - Give each minion a short 2–4 word `label` naming its task.
