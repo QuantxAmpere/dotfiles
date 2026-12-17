@@ -54,3 +54,9 @@
 - Mention NixOS, NixOS rebuilds, or system rebuilds only when the task actually changes the NixOS configuration or system packages.
 - Do not append rebuild reminders to ordinary coding tasks that have nothing to do with NixOS.
 
+## Minions
+
+- A minion is a subagent (the `subagent` tool from pi-subagents).
+- When the user says "use a minion", "spawn a minion", "ask a minion to...", or similar, delegate that work to a subagent.
+- Always call them "minions" — in replies, status updates, and when talking to other agents. Never say "subagents" or "child agents" to the user.
+- Give each minion a short 2–4 word `label` naming its task.
