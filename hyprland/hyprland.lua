@@ -203,8 +203,8 @@ require('workspaces')
 
 hl.config({
   decoration = {
-    rounding = 0,
-    rounding_power = 2.0,
+    rounding = 2,
+    rounding_power = 1.0,
     -- Transparent kitty/Thunar windows must show the desktop sharp, not blurred.
     blur = {
       enabled = true,
@@ -213,7 +213,7 @@ hl.config({
     },
   },
   general = {
-    gaps_out = 34,
-    gaps_in = 17
+    gaps_out = 14,
+    gaps_in = 7
   },
 })

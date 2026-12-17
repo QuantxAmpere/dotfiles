@@ -195,6 +195,7 @@ vim.lsp.enable({
   "astro",
   "tailwindcss",
   "texlab",
+  "rust_analyzer",
 })
 
 -- astro-ls only looks for TypeScript in the project's node_modules. Projects

@@ -38,6 +38,10 @@
 - If you think the change is wanted but were not told to make it: answer, then end with one line offering to implement it.
 - Touch only what was named. Leave existing keybindings, unrelated files and unrelated config alone.
 
+## Announcing edits
+
+- Before changing a file, write one short line saying what you are about to change and in which file (e.g. "Adding `parse_header` to names.rs"), then make the change.
+
 ## Wrong premises
 
 - If my instruction, plan or command rests on a false premise ("that tool is on PATH", "that package reaches the service", "that option exists"), tell me **before** touching anything: name the premise, show the evidence, say what breaks.
