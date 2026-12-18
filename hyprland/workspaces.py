@@ -158,11 +158,45 @@ def sync(state, monitors):
     return bool(transfers)
 
 
+def carry_workspace(monitors, target, wid):
+    """Move the focused workspace, windows and hy3 tree intact, to ID wid.
+
+    An occupied target swaps into our old ID and monitor. Like move-workspace,
+    focus and pointer stay on the source monitor; every monitor keeps showing
+    the workspace number it showed before.
+    """
+    source = next((m for m in monitors if m.get("focused")), None)
+    if source is None:
+        return False
+    src = source["activeWorkspace"]["id"]
+    if src == wid or src <= 0:
+        return False
+    cursor = query("cursorpos")
+    shown_on_target = target["activeWorkspace"]["id"]
+    occupied = any(w["id"] == wid for w in query("workspaces"))
+    if occupied:
+        change_id(wid, 200000 + wid)
+    change_id(src, wid)
+    if occupied:
+        change_id(200000 + wid, src)
+        move_workspace(src, source["name"])
+    move_workspace(wid, target["name"])
+    if target["name"] != source["name"]:
+        focus_monitor(target["name"])
+        focus_workspace(shown_on_target)
+    focus_monitor(source["name"])
+    focus_workspace(src)
+    if cursor and "x" in cursor and "y" in cursor:
+        cursor_move(cursor["x"], cursor["y"])
+    return True
+
+
 def main():
     if len(sys.argv) < 2 or sys.argv[1] not in (
-        "sync", "focus-monitor", "move-monitor", "focus-workspace", "move-workspace"
+        "sync", "focus-monitor", "move-monitor", "focus-workspace", "move-workspace",
+        "carry-workspace",
     ):
-        raise SystemExit("usage: workspaces.py sync|focus-monitor N|move-monitor N|focus-workspace N D|move-workspace N D")
+        raise SystemExit("usage: workspaces.py sync|focus-monitor N|move-monitor N|focus-workspace N D|move-workspace N D|carry-workspace N D")
     action = sys.argv[1]
     signature = os.getenv("HYPRLAND_INSTANCE_SIGNATURE", "default")
     directory = Path(os.getenv("XDG_RUNTIME_DIR", f"/run/user/{os.getuid()}")) / "hypr" / signature
@@ -205,6 +239,9 @@ def main():
                 focus_workspace(wid)
             # Always place cursor on target monitor, even for an empty workspace.
             cursor_move(target["x"] + target["width"] // 2, target["y"] + target["height"] // 2)
+        elif action == "carry-workspace":
+            if carry_workspace(monitors, target, wid):
+                subprocess.run(["pkill", "-USR2", "waybar"], check=False)
         else:
             active = query("activewindow")
             address = active.get("address", "")

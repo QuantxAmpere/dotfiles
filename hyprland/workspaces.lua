@@ -25,6 +25,8 @@ hl.define_submap('workspace_monitors', function()
         hl.bind(tostring(monitor), hl.dsp.submap('workspace_digits_' .. monitor))
         -- Shift on either digit (or on both) means move, not follow.
         hl.bind('SHIFT + ' .. monitor, hl.dsp.submap('workspace_move_digits_' .. monitor))
+        -- Ctrl carries the whole focused workspace, layout included.
+        hl.bind('CTRL + ' .. monitor, hl.dsp.submap('workspace_carry_digits_' .. monitor))
     end
     hl.bind('escape', hl.dsp.submap('reset'))
     -- No catchall here: Hyprland queues it next to the digit bind and
@@ -39,6 +41,22 @@ for monitor = 1, 4 do
             end)
             hl.bind('SHIFT + ' .. digit, function()
                 run('move-workspace', monitor, digit)
+            end)
+            hl.bind('CTRL + ' .. digit, function()
+                run('carry-workspace', monitor, digit)
+            end)
+        end
+        hl.bind('escape', hl.dsp.submap('reset'))
+        hl.bind('catchall', hl.dsp.submap('reset'))
+    end)
+
+    hl.define_submap('workspace_carry_digits_' .. monitor, 'reset', function()
+        for digit = 1, 9 do
+            hl.bind(tostring(digit), function()
+                run('carry-workspace', monitor, digit)
+            end)
+            hl.bind('CTRL + ' .. digit, function()
+                run('carry-workspace', monitor, digit)
             end)
         end
         hl.bind('escape', hl.dsp.submap('reset'))
