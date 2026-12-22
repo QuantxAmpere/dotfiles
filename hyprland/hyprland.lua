@@ -88,7 +88,47 @@ hl.bind('SUPER + Return', hl.dsp.exec_cmd('kitty'))
 hl.bind('SUPER + CTRL + Return', hl.dsp.exec_cmd('kitty --class kitty-float'))
 hl.bind('SUPER + SHIFT + Return', hl.dsp.exec_cmd('fuzzel'))
 hl.bind('SUPER + Q', hl.dsp.window.close())
-hl.bind('SUPER + M', hl.dsp.exit())
+
+-- Quit Hyprland only by spelling it out: Super+M, C, L, O, S, E, with Super on
+-- every letter (held or pressed again). Esc or any other key cancels.
+local close_keys = { 'C', 'L', 'O', 'S', 'E' }
+local close_step = 0
+local close_handled = false
+
+hl.bind('SUPER + M', function()
+  close_step = 0
+  close_handled = false
+  hl.dispatch(hl.dsp.submap('close_hyprland'))
+end)
+
+hl.define_submap('close_hyprland', function()
+  for step, key in ipairs(close_keys) do
+    hl.bind('SUPER + ' .. key, function()
+      if step ~= close_step + 1 then return end
+      close_step = step
+      close_handled = true
+      if step == #close_keys then
+        hl.dispatch(hl.dsp.submap('reset'))
+        hl.dispatch(hl.dsp.exit())
+      end
+    end)
+  end
+
+  -- Super itself may be released and pressed again between letters.
+  for _, key in ipairs({ 'Super_L', 'Super_R' }) do
+    hl.bind(key, function() close_handled = true end, { ignore_mods = true })
+  end
+
+  -- Hyprland also runs the catchall after a matching bind above, so this must
+  -- stay last and only cancel when that bind did not accept the key.
+  hl.bind('catchall', function()
+    if close_handled then
+      close_handled = false
+      return
+    end
+    hl.dispatch(hl.dsp.submap('reset'))
+  end, { ignore_mods = true })
+end)
 
 -- Floating lets you freely position a window outside hy3's tiling tree.
 hl.bind('SUPER + F', hl.dsp.window.float({ action = 'toggle' }))
