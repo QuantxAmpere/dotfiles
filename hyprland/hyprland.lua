@@ -255,7 +255,7 @@ hl.config({
     },
   },
   general = {
-    gaps_out = 14,
+    gaps_out = 40,
     gaps_in = 7
   },
 })
