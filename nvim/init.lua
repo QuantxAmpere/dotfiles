@@ -21,7 +21,7 @@ vim.api.nvim_create_autocmd('TextYankPost', {
 
 
 vim.api.nvim_create_autocmd("BufWritePre", {
-  pattern = { "*.lua", "*.cpp", "*.h", "*.html", "*.ts", "*.tsx", "*.js", "*.jsx", "*.go", "*.astro" },
+  pattern = { "*.lua", "*.cpp", "*.h", "*.html", "*.ts", "*.tsx", "*.js", "*.jsx", "*.go", "*.astro", "*.zig" },
   callback = function()
     vim.lsp.buf.format({ async = false })
   end,
@@ -110,6 +110,7 @@ require('nvim-treesitter').install({
   "markdown",
   "markdown_inline",
   "astro",
+  "zig",
 })
 
 vim.api.nvim_create_autocmd('FileType', {
@@ -196,6 +197,7 @@ vim.lsp.enable({
   "tailwindcss",
   "texlab",
   "rust_analyzer",
+  "zls", -- comes from the project's dev shell, as zls must match its Zig version
 })
 
 -- astro-ls only looks for TypeScript in the project's node_modules. Projects
