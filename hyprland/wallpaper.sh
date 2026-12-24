@@ -17,6 +17,13 @@ mkdir -p "${state%/*}"
 printf '%s\n' "$1" > "$state"
 
 # shortcut: swaybg cannot adopt outputs added after start, so it is restarted
-# here; hyprland.lua calls this again on monitor.added.
-pkill -x swaybg
-exec swaybg -m fill -i "$1"
+# here; hyprland.lua calls this again on monitor.added. Several monitors call it
+# at the same moment, so one after the other: each has to see the previous copy.
+exec 9> "${XDG_RUNTIME_DIR:-/tmp}/wallpaper.lock"
+flock 9
+# On NixOS the program is a wrapper and its process is called .swaybg-wrapped.
+old=$(pgrep -u "$(id -u)" -x 'swaybg|\.swaybg-wrapped')
+setsid swaybg -m fill -i "$1" 9>&- &
+# The new one draws on top of the old one, so there is no gap in between.
+sleep 1
+[ -z "$old" ] || kill $old
