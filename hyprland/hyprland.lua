@@ -206,10 +206,6 @@ if hl.plugin.hy3 then
     plugin = { hy3 = { node_collapse_policy = 0 } },
   })
 
-  -- Tab bar colors follow the active system theme (~/system-theme), which
-  -- also pushes them live with `hyprctl eval` when the theme changes.
-  pcall(dofile, os.getenv('HOME') .. '/.config/system-theme/current/hyprland-theme.lua')
-
   hl.bind('SUPER + T', hy3.change_group('toggletab'))
   hl.bind('SUPER + H', hy3.change_group('h'))
   hl.bind('SUPER + V', hy3.change_group('v'))
@@ -236,14 +232,7 @@ end
 -- Numbered physical monitors and one-shot workspace selection submaps.
 require('workspaces')
 
-
-
-
-
-
-
--- some styling
-
+-- Default styling, for hosts whose theme does not set it.
 hl.config({
   decoration = {
     rounding = 5,
@@ -266,3 +255,8 @@ hl.animation({
   speed = 4,
   bezier = "default"
 })
+
+-- The active system theme comes last, so it wins over the defaults above:
+-- borders, gaps, corners, effects (themez on Legion) and hy3's tab colors. The
+-- theme program also pushes the file live with `hyprctl eval` on a switch.
+pcall(dofile, os.getenv('HOME') .. '/.config/system-theme/current/hyprland-theme.lua')

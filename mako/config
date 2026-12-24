@@ -1,5 +1,3 @@
-include=~/.config/system-theme/current/mako-theme.conf
-
 font=sans-serif 12
 border-size=1
 border-radius=10
@@ -19,3 +17,6 @@ format=<b>%s</b>\n%b
 
 default-timeout=8000
 max-visible=8
+
+# Last, so the theme wins over the defaults above.
+include=~/.config/system-theme/current/mako-theme.conf
