@@ -256,3 +256,10 @@ hl.config({
     gaps_in = 7
   },
 })
+
+hl.animation({
+  leaf = "global",
+  enabled = true,
+  speed = 4,
+  bezier = "default"
+})
