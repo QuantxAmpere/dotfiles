@@ -250,7 +250,7 @@ hl.config({
     rounding_power = 1.0,
     blur = {
       enabled = true,
-      size = 3,
+      size = 11,
       passes = 3
     },
   },
