@@ -71,6 +71,9 @@ end
 
 hl.on('hyprland.start', function()
   hl.exec_cmd('kitty --class HeadlessKitty --single-instance --start-as=hidden tail -f /dev/null')
+  -- Keeps Thunar resident, so SUPER + E never pays a full cold start. It follows
+  -- theme switches live and does not need a restart.
+  hl.exec_cmd('thunar --daemon')
   -- Home Manager provides Waybar on local and headless sessions alike. It
   -- segfaults now and then and Hyprland starts it only once, so keep it alive
   -- here. A new waybar owns org.kde.StatusNotifierWatcher again, and Electron
@@ -84,8 +87,8 @@ end)
 ensure_cliphist()
 
 -- General shortcuts work even if hy3 is temporarily unavailable.
-hl.bind('SUPER + Return', hl.dsp.exec_cmd('kitty'))
-hl.bind('SUPER + CTRL + Return', hl.dsp.exec_cmd('kitty --class kitty-float'))
+hl.bind('SUPER + Return', hl.dsp.exec_cmd('kitty --single-instance --class kitty'))
+hl.bind('SUPER + CTRL + Return', hl.dsp.exec_cmd('kitty --single-instance --class kitty-float'))
 hl.bind('SUPER + SHIFT + Return', hl.dsp.exec_cmd('fuzzel'))
 hl.bind('SUPER + Q', hl.dsp.window.close())
 
