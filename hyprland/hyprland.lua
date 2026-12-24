@@ -245,11 +245,10 @@ hl.config({
   decoration = {
     rounding = 2,
     rounding_power = 1.0,
-    -- Transparent kitty/Thunar windows must show the desktop sharp, not blurred.
     blur = {
       enabled = true,
       size = 3,
-      passes = 2
+      passes = 3
     },
   },
   general = {
