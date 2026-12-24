@@ -246,8 +246,8 @@ require('workspaces')
 
 hl.config({
   decoration = {
-    rounding = 2,
-    rounding_power = 1.0,
+    rounding = 5,
+    rounding_power = 2,
     blur = {
       enabled = true,
       size = 11,
@@ -255,7 +255,7 @@ hl.config({
     },
   },
   general = {
-    gaps_out = 40,
+    gaps_out = 14,
     gaps_in = 7
   },
 })
