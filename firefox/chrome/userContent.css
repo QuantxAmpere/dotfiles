@@ -1,0 +1,33 @@
+/* Firefox's own pages (new tab, settings, add-ons) in the colors of the GTK
+   theme, which the toolbars get by themselves. They change with the theme
+   while Firefox runs. Only active together with browser.theme.native-theme,
+   which nixos-config sets on the Legion. Loaded like userChrome.css. */
+@media -moz-pref("browser.theme.native-theme") {
+@-moz-document url-prefix("about:") {
+  :root {
+    --page: -moz-dialog;
+    --page-box: light-dark(color-mix(in srgb, -moz-dialog, white 30%), color-mix(in srgb, -moz-dialog, white 7%));
+    --background-color-canvas: var(--page) !important;
+    --background-color-box: var(--page-box) !important;
+    --card-background-color: var(--page-box) !important;
+    --text-color: -moz-dialogtext !important;
+    --in-content-page-background: var(--page) !important;
+    --in-content-page-color: -moz-dialogtext !important;
+    --in-content-box-background: var(--page-box) !important;
+    --newtab-background-color: var(--page) !important;
+    --newtab-background-color-secondary: var(--page-box) !important;
+    --newtab-text-primary-color: -moz-dialogtext !important;
+    --input-text-background-color: var(--page-box) !important;
+    --color-accent-primary: SelectedItem !important;
+    --color-accent-primary-hover: SelectedItem !important;
+    --color-accent-primary-active: SelectedItem !important;
+    --button-text-color-primary: SelectedItemText !important;
+    --button-text-color-primary-hover: SelectedItemText !important;
+    --button-text-color-primary-active: SelectedItemText !important;
+    --link-color: LinkText !important;
+    --link-color-hover: LinkText !important;
+    --link-color-active: LinkText !important;
+    --link-color-visited: LinkText !important;
+  }
+}
+}

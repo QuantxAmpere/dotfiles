@@ -9,3 +9,16 @@
 *|notification-message[value="Protocol Registration: mailto"] {
   display: none !important;
 }
+
+/* Only where Firefox takes over the colors of the GTK theme (the Legion, see
+   hosts/legion in nixos-config): the active tab looks like a selected item. */
+@media -moz-pref("browser.theme.native-theme") {
+  .tab-background:is([selected], [multiselected]) {
+    background-color: SelectedItem !important;
+    outline: 1px solid ThreeDShadow !important;
+    box-shadow: none !important;
+  }
+  .tabbrowser-tab:is([selected], [multiselected]) .tab-content {
+    color: SelectedItemText !important;
+  }
+}
