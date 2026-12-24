@@ -21,4 +21,21 @@
   .tabbrowser-tab:is([selected], [multiselected]) .tab-content {
     color: SelectedItemText !important;
   }
+  /* Paper grain over the tabs, toolbars and sidebar, only while the GTK theme is
+     "Paper". CSS can't ask for the theme's name, so the grain is masked by a
+     color that is opaque only if the window background is (nearly) the one of
+     Paper, rgb(200 194 178). userContent.css does the same for pages. */
+  #navigator-toolbox, #sidebar-main, #sidebar-box {
+    position: relative;
+  }
+  #navigator-toolbox::after, #sidebar-main::after, #sidebar-box::after {
+    --only-paper: rgb(from -moz-dialog r g b / calc(7 - abs(r - 200) - abs(g - 194) - abs(b - 178)));
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background: url("paper-grain.webp");
+    mask-image: linear-gradient(var(--only-paper), var(--only-paper));
+  }
 }

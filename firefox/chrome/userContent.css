@@ -3,13 +3,15 @@
    while Firefox runs. Only active together with browser.theme.native-theme,
    which nixos-config sets on the Legion. Loaded like userChrome.css. */
 @media -moz-pref("browser.theme.native-theme") {
-@-moz-document url-prefix("about:") {
+/* Not about:blank and about:srcdoc, which websites use for frames of their own,
+   and not the reader view, which has its own colors. */
+@-moz-document regexp("about:(?!blank|srcdoc|reader).*") {
   :root {
     --page: -moz-dialog;
     --page-box: light-dark(color-mix(in srgb, -moz-dialog, white 30%), color-mix(in srgb, -moz-dialog, white 7%));
     --background-color-canvas: var(--page) !important;
     --background-color-box: var(--page-box) !important;
-    --card-background-color: var(--page-box) !important;
+    --card-background-color: light-dark(rgb(255 255 255 / 30%), rgb(255 255 255 / 7%)) !important;
     --text-color: -moz-dialogtext !important;
     --in-content-page-background: var(--page) !important;
     --in-content-page-color: -moz-dialogtext !important;
@@ -28,6 +30,17 @@
     --link-color-hover: LinkText !important;
     --link-color-active: LinkText !important;
     --link-color-visited: LinkText !important;
+
+    /* Paper grain below the page, only while the GTK theme is "Paper": with any
+       other window background than (nearly) rgb(200 194 178) the cover is opaque. */
+    --cover: rgb(from -moz-dialog r g b / calc(abs(r - 200) + abs(g - 194) + abs(b - 178) - 6));
+  }
+  /* Settings and add-ons have headers that stay in place while the page scrolls below them. */
+  :root, #search-container, .sticky-container {
+    background: linear-gradient(var(--cover), var(--cover)), url("paper-grain.webp") var(--page) !important;
+  }
+  body, .sticky-container > * {
+    background-color: transparent !important;
   }
 }
 }
