@@ -43,6 +43,13 @@ hl.window_rule({
   float = true,
 })
 
+-- See-through parts of a model make holes into OpenSCAD's window, and the wallpaper
+-- shows there. This ignores how opaque the window says its pixels are.
+hl.window_rule({
+  match = { class = '^openscad$' },
+  force_rgbx = true,
+})
+
 -- Super+Ctrl+Return kitty: its own class, so it floats at a fixed size while
 -- plain Super+Return kitty keeps tiling.
 hl.window_rule({
