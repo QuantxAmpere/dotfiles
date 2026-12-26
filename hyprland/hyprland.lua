@@ -53,14 +53,26 @@ hl.window_rule({
 })
 
 -- Wallpaper: swaybg is started by wallpaper.sh, which Super+Shift+Return ->
--- fuzzel -> "Set Wallpaper" drives. Every apply stores the image in
--- ~/.local/state/wallpaper, which is what login and new outputs reuse.
+-- fuzzel -> "Set Wallpaper" drives. Every apply stores the choice in
+-- ~/.local/state/wallpaper (a 48:9 one in wallpaper-wide). --restore shows the
+-- one that fits the current layout: the wide one only when docked.
 local function apply_wallpaper()
-  hl.exec_cmd(
-    [=[sh -c 'p="$HOME/.local/state/wallpaper"; test -s "$p" && exec "$HOME/.config/hypr/wallpaper.sh" "$(cat "$p")"']=])
+  hl.exec_cmd([[sh -c 'exec "$HOME/.config/hypr/wallpaper.sh" --restore']])
 end
 
-hl.on('monitor.added', apply_wallpaper)
+-- Hotplug comes in bursts, and legion's monitor profile settles the layout
+-- 300 ms after its first event. Wait for that before reading the layout.
+local pending_wallpaper
+local function schedule_wallpaper()
+  if pending_wallpaper then pending_wallpaper:set_enabled(false) end
+  pending_wallpaper = hl.timer(function()
+    pending_wallpaper = nil
+    apply_wallpaper()
+  end, { timeout = 1000, type = 'oneshot' })
+end
+
+hl.on('monitor.added', schedule_wallpaper)
+hl.on('monitor.removed', schedule_wallpaper)
 
 -- Text clipboard history for the picker; images stay with wl-copy.
 -- Guarded because this file also runs on `hyprctl reload`, where
@@ -80,7 +92,9 @@ hl.on('hyprland.start', function()
   -- apps re-register their tray icon exactly once: if that attempt fails they
   -- never publish one again, so give Signal a fresh start with the new bar.
   hl.exec_cmd([[sh -c 'while :; do waybar; systemctl --user try-restart signal-desktop; sleep 2; done']])
+  -- Right away for a quick start, and once more when the layout has settled.
   apply_wallpaper()
+  schedule_wallpaper()
   ensure_cliphist()
 end)
 
