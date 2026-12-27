@@ -38,7 +38,7 @@ hl.window_rule({
 hl.window_rule({
   -- Native Wayland Thunar reports app id 'thunar'; XWayland reports 'Thunar'.
   match = { class = '^[Tt]hunar$' },
-  size = '1600 900',
+  size = '1200 800',
   center = true,
   float = true,
 })
