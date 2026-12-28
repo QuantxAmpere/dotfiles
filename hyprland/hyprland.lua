@@ -43,6 +43,14 @@ hl.window_rule({
   float = true,
 })
 
+-- peek (Space in Thunar) opens as a floating window, centered on the active
+-- monitor. It chooses its own size.
+hl.window_rule({
+  match = { class = '^peek$' },
+  center = true,
+  float = true,
+})
+
 -- See-through parts of a model make holes into OpenSCAD's window, and the wallpaper
 -- shows there. This ignores how opaque the window says its pixels are.
 hl.window_rule({
