@@ -51,6 +51,14 @@ hl.window_rule({
   float = true,
 })
 
+-- eduVPN client opens as a floating window, centered on the active monitor.
+hl.window_rule({
+  -- The Nix wrapper makes the app id '.eduvpn-gui-wrapped'.
+  match = { class = '^[.]?eduvpn-gui(-wrapped)?$' },
+  center = true,
+  float = true,
+})
+
 -- See-through parts of a model make holes into OpenSCAD's window, and the wallpaper
 -- shows there. This ignores how opaque the window says its pixels are.
 hl.window_rule({
